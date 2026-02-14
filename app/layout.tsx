@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,11 +14,16 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "FitBoost AI ",
-  description: "Fitness & Health Training",
-  icons: {
-    icon: { url: "/favicon.webp", type: "image/webp" },
+  title: {
+    default: "FitBoost AI — AI-Powered Fitness Platform",
+    template: "%s | FitBoost AI",
   },
+  description:
+    "Transform your fitness journey with FitBoost AI. Personalized workouts, smart health insights, and AI-driven diet plans.",
+  icons: {
+    icon: { url: "/favicon.jpg", type: "image/jpeg" },
+  },
+  metadataBase: new URL("https://fitboost.ai"),
 };
 
 export default function RootLayout({
@@ -27,11 +33,19 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+
       <head>
         {/* Clash Display from Fontshare */}
         <link
           href="https://api.fontshare.com/v2/css?f[]=clash-display@200,300,400,500,600,700&display=swap"
           rel="stylesheet"
+        />
+        {/* Google AdSense */}
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7083840194872467"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
         />
       </head>
       <body
